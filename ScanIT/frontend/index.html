@@ -8,6 +8,29 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>ScanIT</title>
   <link rel="apple-touch-icon" href="/assets/pwa-192.png">
+<script>(function(){
+  var key='scanit.appearance', mode='system';
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function valid(v){return ['system','light','dark'].indexOf(v)>=0;}
+  try{var saved=localStorage.getItem(key);if(valid(saved))mode=saved;}catch(e){}
+  function apply(){
+    var dark=mode==='dark'||(mode==='system'&&mq.matches);
+    document.documentElement.dataset.scanitTheme=dark?'dark':'light';
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=dark?'#101c18':'#146c59';
+    var select=document.getElementById('scanit-auth-appearance');
+    if(select)select.value=mode;
+  }
+  window.scanitGetAppearance=function(){return mode;};
+  window.scanitSetAppearance=function(v){if(!valid(v))return;mode=v;try{localStorage.setItem(key,v);}catch(e){}apply();};
+  if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);
+  apply();
+  document.addEventListener('DOMContentLoaded',function(){
+    var select=document.getElementById('scanit-auth-appearance');
+    if(select){select.value=mode;select.addEventListener('change',function(){window.scanitSetAppearance(select.value);});}
+    apply();
+  });
+})();</script>
 </head>
   <body>
     <div id="root"></div>

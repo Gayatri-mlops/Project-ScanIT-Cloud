@@ -119,7 +119,41 @@ def page(register=False, error='', notice='', status=200):
     hint = '<small>Use at least 8 characters and a unique demo password.</small>' if register else ''
     action = 'Register' if register else 'Sign in'
     content = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#146c59"><link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest"><title>ScanIT | {title}</title>
-<style>*{{box-sizing:border-box}}body{{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#e5f4ec,#f7faf8);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#173d32}}main{{width:100%;max-width:410px;text-align:center}}img{{width:68px;height:68px}}h1{{color:#146c59;margin:8px 0}}h2{{text-align:center;margin:0 0 16px}}.card{{background:white;border-radius:24px;padding:26px;text-align:left;box-shadow:0 12px 40px #146c5918}}label{{display:block;margin:15px 0 7px;font-size:14px;font-weight:600}}input{{width:100%;padding:13px;border:1px solid #cbdad2;border-radius:12px;font-size:16px}}input:focus{{outline:2px solid #146c59}}button{{cursor:pointer}}.submit{{width:100%;padding:14px;background:#146c59;color:white;border:0;border-radius:12px;font-size:16px;font-weight:600;margin:22px 0 12px}}.pw{{position:relative}}.pw input{{padding-right:70px}}.pw button{{position:absolute;right:10px;top:12px;background:none;border:0;color:#146c59}}small,p{{color:#526e63}}.error{{color:#a52222}}a{{color:#146c59;font-weight:600}}.center{{text-align:center}}footer{{font-size:12px;margin-top:20px;color:#526e63}}</style></head><body><main><img src="/icon.svg" alt=""><h1>ScanIT</h1><p>Scan smart. Stay informed.</p><section class="card"><h2>{title}</h2><p class="error" role="alert">{html.escape(error)}</p><p role="status">{html.escape(notice)}</p><form action="/auth/{endpoint}" method="post">{name}<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="password">Password</label><div class="pw"><input id="password" name="password" type="password" autocomplete="{autocomplete}" required maxlength="128"><button type="button" id="toggle">Show</button></div>{hint}{confirm}<button class="submit" type="submit">{action}</button></form><p class="center">{other}</p></section><footer>Classroom prototype. Use fictional profiles and a unique demo password.<br>Email verification and password recovery are not available.</footer></main><script>document.getElementById('toggle').onclick=function(){{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide';}};</script></body></html>'''
+<style>*{{box-sizing:border-box}}body{{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#e5f4ec,#f7faf8);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#173d32}}main{{width:100%;max-width:410px;text-align:center}}img{{width:68px;height:68px}}h1{{color:#146c59;margin:8px 0}}h2{{text-align:center;margin:0 0 16px}}.card{{background:white;border-radius:24px;padding:26px;text-align:left;box-shadow:0 12px 40px #146c5918}}label{{display:block;margin:15px 0 7px;font-size:14px;font-weight:600}}input{{width:100%;padding:13px;border:1px solid #cbdad2;border-radius:12px;font-size:16px}}input:focus{{outline:2px solid #146c59}}button{{cursor:pointer}}.submit{{width:100%;padding:14px;background:#146c59;color:white;border:0;border-radius:12px;font-size:16px;font-weight:600;margin:22px 0 12px}}.pw{{position:relative}}.pw input{{padding-right:70px}}.pw button{{position:absolute;right:10px;top:12px;background:none;border:0;color:#146c59}}small,p{{color:#526e63}}.error{{color:#a52222}}a{{color:#146c59;font-weight:600}}.center{{text-align:center}}footer{{font-size:12px;margin-top:20px;color:#526e63}}
+html[data-scanit-theme="dark"] {{color-scheme:dark;background:#101c18;}}
+html[data-scanit-theme="dark"] body {{background:linear-gradient(145deg,#1b3025,#101c18);color:#edf5ef;}}
+html[data-scanit-theme="dark"] .card {{background:#1b2c25;box-shadow:0 12px 40px #0003;}}
+html[data-scanit-theme="dark"] h1,html[data-scanit-theme="dark"] a,html[data-scanit-theme="dark"] .pw button {{color:#8dd9bd;}}
+html[data-scanit-theme="dark"] small,html[data-scanit-theme="dark"] p,html[data-scanit-theme="dark"] footer {{color:#b5c9bd;}}
+html[data-scanit-theme="dark"] input,html[data-scanit-theme="dark"] select {{background:#101c18;color:#edf5ef;border-color:#486453;}}
+html[data-scanit-theme="dark"] .error {{color:#ffb9b9;}}
+html[data-scanit-theme="dark"] .submit {{background:#8dd9bd;color:#102e23;}}
+.auth-appearance {{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;}}
+.auth-appearance label {{margin:0;font-size:13px;}}
+.auth-appearance select {{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #cbdad2;border-radius:10px;background:#fff;color:#173d32;}}
+</style><script>(function(){{
+  var key='scanit.appearance', mode='system';
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function valid(v){{return ['system','light','dark'].indexOf(v)>=0;}}
+  try{{var saved=localStorage.getItem(key);if(valid(saved))mode=saved;}}catch(e){{}}
+  function apply(){{
+    var dark=mode==='dark'||(mode==='system'&&mq.matches);
+    document.documentElement.dataset.scanitTheme=dark?'dark':'light';
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=dark?'#101c18':'#146c59';
+    var select=document.getElementById('scanit-auth-appearance');
+    if(select)select.value=mode;
+  }}
+  window.scanitGetAppearance=function(){{return mode;}};
+  window.scanitSetAppearance=function(v){{if(!valid(v))return;mode=v;try{{localStorage.setItem(key,v);}}catch(e){{}}apply();}};
+  if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);
+  apply();
+  document.addEventListener('DOMContentLoaded',function(){{
+    var select=document.getElementById('scanit-auth-appearance');
+    if(select){{select.value=mode;select.addEventListener('change',function(){{window.scanitSetAppearance(select.value);}});}}
+    apply();
+  }});
+}})();</script></head><body><main><img src="/icon.svg" alt=""><h1>ScanIT</h1><p>Scan smart. Stay informed.</p><div class="auth-appearance"><label for="scanit-auth-appearance">Appearance</label><select id="scanit-auth-appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div><section class="card"><h2>{title}</h2><p class="error" role="alert">{html.escape(error)}</p><p role="status">{html.escape(notice)}</p><form action="/auth/{endpoint}" method="post">{name}<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="password">Password</label><div class="pw"><input id="password" name="password" type="password" autocomplete="{autocomplete}" required maxlength="128"><button type="button" id="toggle">Show</button></div>{hint}{confirm}<button class="submit" type="submit">{action}</button></form><p class="center">{other}</p></section><footer>Classroom prototype. Use fictional profiles and a unique demo password.<br>Email verification and password recovery are not available.</footer></main><script>document.getElementById('toggle').onclick=function(){{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide';}};</script></body></html>'''
     return HTMLResponse(content, status_code=status)
 
 @router.get('/auth/register', include_in_schema=False)

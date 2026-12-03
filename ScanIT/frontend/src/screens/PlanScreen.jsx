@@ -1,5 +1,18 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api.js";
+
+function AppearanceControl() {
+  const [mode,setMode] = useState(() => window.scanitGetAppearance?.() || "system");
+  return <section className="card appearance-card" aria-label="Appearance">
+    <h3>Appearance</h3>
+    <p className="muted small">Choose a theme or follow your device settings.</p>
+    <div className="appearance-options">
+      {[["system","System"],["light","Light"],["dark","Dark"]].map(([key,label]) =>
+        <button key={key} type="button" aria-pressed={mode===key} onClick={()=>{window.scanitSetAppearance?.(key);setMode(key);}}>{label}</button>
+      )}
+    </div>
+  </section>;
+}
 
 export default function PlanScreen({ userId, account, refresh, onSignOut }) {
   const [plans, setPlans] = useState([]);
@@ -25,6 +38,7 @@ export default function PlanScreen({ userId, account, refresh, onSignOut }) {
   }
   return <div>
     <h2>Your plan</h2>
+    <AppearanceControl/>
     {usage && <p className="muted">Scans this week: {usage.scans_used_this_week}{usage.scans_per_week !== null ? ` of ${usage.scans_per_week}` : " (unlimited)"}</p>}
     {error && <div className="alert error" role="alert">{error}</div>}
     {notice && <div className="card" role="status">{notice}</div>}
