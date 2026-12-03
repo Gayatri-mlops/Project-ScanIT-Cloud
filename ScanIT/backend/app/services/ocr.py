@@ -44,15 +44,16 @@ def read_label(data:bytes) -> str:
             if source.format not in {'JPEG','PNG','WEBP'}:raise ValueError('JPEG, PNG or WebP only')
             img=ImageOps.exif_transpose(source).convert('RGB')
     except (UnidentifiedImageError,OSError) as e:raise ValueError('Invalid image') from e
-    try:
-        import numpy as np
-        results=_reader().readtext(np.asarray(img),detail=1,paragraph=False)
-        result=_reading_order(results)
-        if result.strip():return result
-    except (ImportError,ModuleNotFoundError):pass
-    except Exception:
-        # If EasyOCR can't load models, try the offline fallback.
-        pass
+    if not shutil.which('tesseract'):
+        try:
+            import numpy as np
+            results=_reader().readtext(np.asarray(img),detail=1,paragraph=False)
+            result=_reading_order(results)
+            if result.strip():return result
+        except (ImportError,ModuleNotFoundError):pass
+        except Exception:
+            # If EasyOCR can't load models, try the offline fallback.
+            pass
     import os, tempfile
     from pathlib import Path
     binary = shutil.which('tesseract')
@@ -67,9 +68,10 @@ def read_label(data:bytes) -> str:
         raise OCRUnavailable('Tesseract not found. Install Tesseract OCR.')
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, 'label.png')
-        img.save(path)
+        img.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+        img.convert('L').save(path)
         try:
-            p = subprocess.run([binary, path, 'stdout', '-l', 'eng', '--psm', '6'], capture_output=True, timeout=90)
+            p = subprocess.run([binary, path, 'stdout', '-l', 'eng', '--psm', '6'], capture_output=True, timeout=90, env=dict(os.environ, OMP_THREAD_LIMIT='1'))
         except subprocess.TimeoutExpired as e:
             raise OCRUnavailable('OCR timed out. Try a smaller, clearer image.') from e
         except OSError as e:

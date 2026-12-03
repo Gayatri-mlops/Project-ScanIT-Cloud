@@ -31,16 +31,21 @@ def scan_text(body:TextScanIn,user:User=Depends(get_user),db:Session=Depends(get
     return save(db,user,profile,'text',body.text,result,body.product_name)
 
 @router.post('/scans/image')
-async def scan_image(profile_id:int=Form(...),image:UploadFile=File(...),product_name:str|None=Form(None),
+def scan_image(profile_id:int=Form(...),image:UploadFile=File(...),product_name:str|None=Form(None),
                      user:User=Depends(get_user),db:Session=Depends(get_db)):
     profile=owned_profile(db,user,profile_id);check_quota(db,user)
     if image.content_type not in {'image/jpeg','image/png','image/webp'}:
         raise HTTPException(415,'JPEG, PNG or WebP required')
-    data=await image.read(config.MAX_UPLOAD_BYTES+1)
+    data=image.file.read(config.MAX_UPLOAD_BYTES+1)
     if len(data)>config.MAX_UPLOAD_BYTES:raise HTTPException(413,'Image too large')
     stage = 'OCR'
     try:
+        import logging, time
+        logger = logging.getLogger('uvicorn.error')
+        started = time.monotonic()
+        logger.info('ScanIT OCR started: %s bytes', len(data))
         raw = ocr.read_label(data)
+        logger.info('ScanIT OCR completed in %.2f seconds', time.monotonic() - started)
         stage = 'allergen matching'
         result = pipeline.analyze(db, profile, raw)
         stage = 'saving scan'
