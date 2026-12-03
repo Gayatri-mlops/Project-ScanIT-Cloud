@@ -43,12 +43,12 @@ html[data-scanit-theme="light"] {
   --green:#176d3d; --green-bg:#dcfce7;
 }
 html[data-scanit-theme="dark"] {
-  color-scheme:dark; --bg:#101c18; --surface:#1b2c25; --text:#edf5ef;
-  --muted:#b5c9bd; --border:#3b5146; --brand:#8dd9bd; --brand-ink:#102e23;
+  color-scheme:dark; --bg:#000000; --surface:#171717; --text:#f5f5f5;
+  --muted:#bdbdbd; --border:#383838; --brand:#8dd9bd; --brand-ink:#102e23;
   --red:#ffb9b9; --red-bg:#48282b; --amber:#ffdb99; --amber-bg:#42341f;
   --green:#9ae5b2; --green-bg:#1d3929;
 }
-html[data-scanit-theme="dark"] body {background:radial-gradient(ellipse at top,#22382d,#101c18 70%);color:var(--text);}
+html[data-scanit-theme="dark"] body {background:#000000;color:var(--text);}
 html[data-scanit-theme="dark"] body .app {background:var(--bg);}
 html[data-scanit-theme="dark"] .app .topbar,
 html[data-scanit-theme="dark"] .app .tabbar,
@@ -62,14 +62,19 @@ html[data-scanit-theme="dark"] .sample-panel p {color:var(--muted);}
 html[data-scanit-theme="dark"] .account-profile .profile-avatar {background:#2d4b3c;color:#a4e6c8;}
 html[data-scanit-theme="dark"] .app button.primary {background:#8dd9bd;color:#102e23;}
 html[data-scanit-theme="dark"] .app .tabbar button.active {color:var(--brand);}
-html[data-scanit-theme="dark"] .app .capture {background:#20382c;border-color:#608e76;color:var(--text);}
+html[data-scanit-theme="dark"] .app .capture {background:#171717;border-color:#627e71;color:var(--text);}
 html[data-scanit-theme="dark"] .app .sample-option,
-html[data-scanit-theme="dark"] .app .sample-upload {background:#24382e;color:var(--text);border-color:var(--border);}
-html[data-scanit-theme="dark"] .app .sample-option[aria-pressed=true] {background:#2b4b3b;border-color:var(--brand);}
+html[data-scanit-theme="dark"] .app .sample-upload {background:#202020;color:var(--brand);border-color:var(--border);}
+html[data-scanit-theme="dark"] .app .sample-option[aria-pressed=true] {background:#1b392e;border-color:var(--brand);}
 html[data-scanit-theme="dark"] .app .plan.current {border-color:var(--brand);}
-html[data-scanit-theme="dark"] .app .admin-test-button {background:#253e32;color:#b4ead0;border-color:#608e76;}
+html[data-scanit-theme="dark"] .app .admin-test-button {background:#242424;color:#b4ead0;border-color:#627e71;}
 html[data-scanit-theme="dark"] .app .admin-test-button.is-active {background:#8dd9bd;color:#102e23;}
 html[data-scanit-theme="dark"] .app .plan-pill.admin {background:#8dd9bd;color:#102e23;border-color:transparent;}
+html[data-scanit-theme="dark"] .app .tabbar button.active {background:#20372d;color:var(--brand);}
+html[data-scanit-theme="dark"] .app .account-profile {color:var(--text);}
+html[data-scanit-theme="dark"] form[action="/auth/logout"] button.link {color:var(--brand) !important;}
+html[data-scanit-theme="dark"] .app .scan-hero {background:linear-gradient(135deg,#124b3e,#207d64);color:#fff;}
+html[data-scanit-theme="dark"] .app .reference-hero {background:#145a49;color:#fff;}
 .app .appearance-card {margin:16px 0;}
 .appearance-card .appearance-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
 .appearance-card .appearance-options button {padding:12px 5px;font-size:13px;}

@@ -17,7 +17,7 @@
     var dark=mode==='dark'||(mode==='system'&&mq.matches);
     document.documentElement.dataset.scanitTheme=dark?'dark':'light';
     var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=dark?'#101c18':'#146c59';
+    if(meta)meta.content=dark?'#000000':'#146c59';
     var select=document.getElementById('scanit-auth-appearance');
     if(select)select.value=mode;
   }
